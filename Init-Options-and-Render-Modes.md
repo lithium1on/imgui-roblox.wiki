@@ -4,7 +4,7 @@
 and starts the frame loop. Everything else (`ImGui.Begin`, `ImGui.Button`, ...) is available once it returns.
 
 ```lua
-local ImGui = loadstring(readfile("imgui_roblox.luau"))()
+local ImGui = loadstring(game:HttpGet("https://github.com/lithium1on/imgui-roblox/releases/latest/download/imgui_roblox.luau"))()
 
 ImGui.Init({
 	RenderMode = "Drawing", -- "DrawingImmediate", "Drawing" or "Auto"
@@ -19,12 +19,14 @@ ImGui.Init({
 
 ## Getting the bundle
 
-Download `imgui_roblox.luau` from the [latest release](../releases/latest), put it in the executor's workspace folder and
-load it with
-`loadstring(readfile("imgui_roblox.luau"))()`, or host it and use `loadstring(game:HttpGet(url))()`.
+Load the latest release straight from GitHub:
 
-Loading takes about a second: Luau compiles 4.6 MB of source. `imgui_roblox_lite.luau` (3.1 MB) leaves out the
-demo window and debug tools. The `--!optimize 2` line in the bundle's header makes Luau compile it at optimization level 2
+```lua
+local ImGui = loadstring(game:HttpGet("https://github.com/lithium1on/imgui-roblox/releases/latest/download/imgui_roblox.luau"))()
+```
+
+Loading takes about a second: Luau compiles 4.6 MB of source. `imgui_roblox_lite.luau` (3.1 MB, same URL ending in
+`imgui_roblox_lite.luau`) leaves out the demo window and debug tools. The `--!optimize 2` line in the bundle's header makes Luau compile it at optimization level 2
 even where `loadstring` defaults to 1, which makes frames about 15% faster.
 
 ## Minimal setups
@@ -32,7 +34,7 @@ even where `loadstring` defaults to 1, which makes frames about 15% faster.
 **Potassium (DrawingImmediate)**
 
 ```lua
-local ImGui = loadstring(readfile("imgui_roblox.luau"))()
+local ImGui = loadstring(game:HttpGet("https://github.com/lithium1on/imgui-roblox/releases/latest/download/imgui_roblox.luau"))()
 ImGui.Init({ RenderMode = "DrawingImmediate", Font = Drawing.Fonts.Monospace, FontSize = 14 })
 
 ImGui.OnFrame(function()
@@ -46,7 +48,7 @@ end)
 **Other executors (Drawing library)**
 
 ```lua
-local ImGui = loadstring(readfile("imgui_roblox.luau"))()
+local ImGui = loadstring(game:HttpGet("https://github.com/lithium1on/imgui-roblox/releases/latest/download/imgui_roblox.luau"))()
 ImGui.Init({ RenderMode = "Drawing", Font = "Monospace", FontSize = 14 })
 ```
 

@@ -11,23 +11,14 @@ Both files are on the [latest release](../releases/latest) page.
 
 ## 2. Load it
 
-Put the file in your executor's `workspace` folder and load it:
+Load the latest release straight from GitHub:
 
 ```lua
-local ImGui = loadstring(readfile("imgui_roblox.luau"))()
+local ImGui = loadstring(game:HttpGet("https://github.com/lithium1on/imgui-roblox/releases/latest/download/imgui_roblox.luau"))()
 ```
 
-Or download it once and keep a copy, so later runs don't fetch 4.6 MB again:
-
-```lua
-local path = "imgui_roblox.luau"
-if not isfile(path) then
-	writefile(path, game:HttpGet("https://github.com/lithium1on/imgui-roblox/releases/latest/download/imgui_roblox.luau"))
-end
-local ImGui = loadstring(readfile(path))()
-```
-
-Loading takes under a second: Luau compiles the whole file.
+For the lite bundle, load `https://github.com/lithium1on/imgui-roblox/releases/latest/download/imgui_roblox_lite.luau`
+instead. `releases/latest` always points at the newest release.
 
 ## 3. Initialize
 
@@ -99,7 +90,7 @@ local env = getgenv()
 if env.MyImGui then
 	env.MyImGui.Shutdown()
 end
-local ImGui = loadstring(readfile("imgui_roblox.luau"))()
+local ImGui = loadstring(game:HttpGet("https://github.com/lithium1on/imgui-roblox/releases/latest/download/imgui_roblox.luau"))()
 env.MyImGui = ImGui
 ImGui.Init({ Font = "Monospace", FontSize = 14 })
 ```

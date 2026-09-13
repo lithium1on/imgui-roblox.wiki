@@ -15,7 +15,7 @@ Potassium's DrawingImmediate or any executor's Drawing library and reads input f
 ## At a glance
 
 ```lua
-local ImGui = loadstring(readfile("imgui_roblox.luau"))()
+local ImGui = loadstring(game:HttpGet("https://github.com/lithium1on/imgui-roblox/releases/latest/download/imgui_roblox.luau"))()
 ImGui.Init({ Font = "Monospace", FontSize = 14 })
 
 ImGui.OnFrame(function()
