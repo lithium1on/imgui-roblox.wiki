@@ -72,6 +72,7 @@ A few minutes later, `dist/` has the four bundles:
 python build.py test                 # every test on every bundle
 python build.py test text_metrics_test  # one test
 python build.py test --only docking  # one bundle
+python build.py test examples       # only the scripts in examples/
 python build.py toolchain            # a small C program through Emscripten, Spider and Luau
 python build.py bench                # frame time of a demo scene
 ```
@@ -179,6 +180,10 @@ The tests in `tests/harness` run the real bundle under the Luau CLI, with mock `
 
 `help_section_test` and `demo_stress_test` run on the `_debug` bundles, `docking_test` on the two docking bundles, and
 the rest on all four.
+
+Every script in `examples/` is tested as well. It runs against the bundle its `loadstring` line downloads, with
+stand-ins for Roblox services and executor functions (`tests/harness/example_env.luau`), and fails on any error or
+warning.
 
 ## Project layout
 

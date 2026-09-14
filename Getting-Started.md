@@ -109,5 +109,5 @@ ImGui.Init({ Font = "Monospace", FontSize = 14 })
 | The camera zooms while scrolling a window | The input blocker could not be placed; `Init` warns about it in the console |
 | Frame rate drops | `ImGui.GetFrameStats()` shows where the time goes; the demo window with many sections open is heavy, your own UI is usually far lighter |
 
-A complete script with a demo window, widgets, a draw list and the text metrics:
-[`examples/potassium_demo.luau`](../blob/main/examples/potassium_demo.luau).
+More scripts to start from are in [`examples/`](../tree/main/examples): a hello world, a widget tour, a custom theme,
+a docking layout, a stats overlay, settings that persist between runs, a player list, a console and a complete demo.
