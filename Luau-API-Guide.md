@@ -65,6 +65,15 @@ ImGui.End() -- always, even when Begin returned false
 Child regions scroll on their own: `ImGui.BeginChild("log", Vector2.new(0, 150), ImGui.ChildFlags.Borders)` ...
 `ImGui.EndChild()` (also always called).
 
+To end your script when its window is closed, call `ImGui.Shutdown()` right there. Inside `OnFrame` it waits for the
+frame to finish, then removes every drawing, the input hooks and the frame loop:
+
+```lua
+if not open then
+	ImGui.Shutdown()
+end
+```
+
 ## Labels and IDs
 
 Dear ImGui identifies widgets by their label. Two buttons called "Delete" in the same window are the same widget, so:
@@ -258,6 +267,31 @@ task.spawn(function()
 	end
 end)
 ```
+
+## Docking
+
+Only in `docking.luau` and `docking_debug.luau` (`ImGui.HasDocking` is `true` there). Docking is on by default: drag a
+window by its title bar onto another window, or onto a dockspace, to dock it.
+
+```lua
+ImGui.OnFrame(function()
+	-- The whole screen becomes a dock target; PassthruCentralNode keeps the game visible where nothing is docked
+	local dockspace = ImGui.DockSpaceOverViewport(0, nil, ImGui.DockNodeFlags.PassthruCentralNode)
+
+	ImGui.SetNextWindowDockID(dockspace, ImGui.Cond.FirstUseEver) -- docked the first time only
+	if ImGui.Begin("Players") then
+		ImGui.Text("docked: %s", tostring(ImGui.IsWindowDocked()))
+	end
+	ImGui.End()
+end)
+```
+
+- `ImGui.DockSpace(ImGui.GetID("MyDockspace"), Vector2.new(0, 0))` makes a dock target inside one of your windows.
+- `ImGui.IsWindowDocked()` and `ImGui.GetWindowDockID()` describe the current window.
+- Dock layouts are part of the `.ini` data from `ImGui.SaveIniSettings()`, so they can be saved like window positions.
+- `ImGui.Init({ Docking = false })` turns docking off in a docking build: dragging a window no longer docks it and
+  `DockSpace()` makes no dock target. Explicit `SetNextWindowDockID` calls still apply, as in Dear ImGui itself.
+- Multi-viewports (dragging a window outside the Roblox window) aren't available.
 
 ## Not available
 

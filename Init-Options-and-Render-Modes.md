@@ -4,7 +4,7 @@
 and starts the frame loop. Everything else (`ImGui.Begin`, `ImGui.Button`, ...) is available once it returns.
 
 ```lua
-local ImGui = loadstring(game:HttpGet("https://github.com/lithium1on/imgui-roblox/releases/latest/download/imgui_roblox.luau"))()
+local ImGui = loadstring(game:HttpGet("https://github.com/lithium1on/imgui-roblox/releases/latest/download/imgui.luau"))()
 
 ImGui.Init({
 	RenderMode = "Drawing", -- "DrawingImmediate", "Drawing" or "Auto"
@@ -22,19 +22,21 @@ ImGui.Init({
 Load the latest release straight from GitHub:
 
 ```lua
-local ImGui = loadstring(game:HttpGet("https://github.com/lithium1on/imgui-roblox/releases/latest/download/imgui_roblox.luau"))()
+local ImGui = loadstring(game:HttpGet("https://github.com/lithium1on/imgui-roblox/releases/latest/download/imgui.luau"))()
 ```
 
-Loading takes about a second: Luau compiles 4.6 MB of source. `imgui_roblox_lite.luau` (3.1 MB, same URL ending in
-`imgui_roblox_lite.luau`) leaves out the demo window and debug tools. The `--!optimize 2` line in the bundle's header makes Luau compile it at optimization level 2
-even where `loadstring` defaults to 1, which makes frames about 15% faster.
+There are four builds: `imgui.luau` (3.1 MB), `imgui_debug.luau` (4.6 MB, with the demo window and debug tools),
+`docking.luau` (3.6 MB, Dear ImGui's docking branch) and `docking_debug.luau` (5.3 MB). Change the file name at the end
+of the URL to pick one. Loading takes about a second: Luau compiles the whole file. The `--!optimize 2` line in the
+bundle's header makes Luau compile it at optimization level 2 even where `loadstring` defaults to 1, which makes
+frames about 15% faster.
 
 ## Minimal setups
 
 **Potassium (DrawingImmediate)**
 
 ```lua
-local ImGui = loadstring(game:HttpGet("https://github.com/lithium1on/imgui-roblox/releases/latest/download/imgui_roblox.luau"))()
+local ImGui = loadstring(game:HttpGet("https://github.com/lithium1on/imgui-roblox/releases/latest/download/imgui.luau"))()
 ImGui.Init({ RenderMode = "DrawingImmediate", Font = Drawing.Fonts.Monospace, FontSize = 14 })
 
 ImGui.OnFrame(function()
@@ -48,7 +50,7 @@ end)
 **Other executors (Drawing library)**
 
 ```lua
-local ImGui = loadstring(game:HttpGet("https://github.com/lithium1on/imgui-roblox/releases/latest/download/imgui_roblox.luau"))()
+local ImGui = loadstring(game:HttpGet("https://github.com/lithium1on/imgui-roblox/releases/latest/download/imgui.luau"))()
 ImGui.Init({ RenderMode = "Drawing", Font = "Monospace", FontSize = 14 })
 ```
 
@@ -131,6 +133,7 @@ With `Input = false`, feed events yourself: `ImGui.AddMousePosEvent`, `AddMouseB
 | `Theme` | `"Dark"`, `"Light"` or `"Classic"` | Dear ImGui's default (dark) | Calls `ImGui.StyleColorsDark/Light/Classic()` |
 | `Scale` | number | `1` | Scales every style size and the font (`style:ScaleAllSizes`, `style.FontScaleMain`) |
 | `IniSettings` | string | none | Window positions and sizes saved earlier with `ImGui.SaveIniSettings()` |
+| `Docking` | boolean | `true` in docking builds | `false` turns docking off in `docking.luau` / `docking_debug.luau`. `true` in the other builds raises an error |
 | `SetClipboard` | `function(text)` | `setclipboard` / `toclipboard` when present | Receives text copied inside Dear ImGui |
 
 ```lua
@@ -198,13 +201,14 @@ end)
 | | |
 |---|---|
 | `ImGui.RenderMode` | The mode in use: `"DrawingImmediate"`, `"Drawing"` or `"Custom"` |
+| `ImGui.HasDocking` | `true` in the docking builds |
 | `ImGui.InitTime` | Seconds `Init` took (typically 5 ms) |
 | `ImGui.OnFrame(fn)` | Runs `fn(ImGui)` every frame between `NewFrame` and `Render`. Returns `{ Disconnect() }`. Errors are reported with `warn` and the frame continues |
 | `ImGui.Step(dt?, width?, height?)` | Runs one frame. `dt` defaults to the time since the last step |
 | `ImGui.GetFrameStats()` | Seconds spent in `Input`, `NewFrame`, `Callbacks`, `Render`, `Draw` and `Total` during the last frame |
 | `ImGui.GetTextMetricsInfo()` | How glyph advances were measured and corrected (see [Fonts](#fonts)) |
 | `ImGui.IsInitialized()` | `true` between `Init` and `Shutdown` |
-| `ImGui.Shutdown()` | Disconnects the frame loop and input, removes every Drawing object, and frees the context |
+| `ImGui.Shutdown()` | Disconnects the frame loop and input, removes every Drawing object, and frees the context. Inside an `OnFrame` callback it waits for the frame to end |
 
 ```lua
 ImGui.Shutdown()
@@ -262,3 +266,4 @@ Unless `ClipsShapes` is set, `Circle` and `RoundedRect` only receive shapes that
 | `DrawingImmediate.GetPaint is missing` | A DrawingImmediate library without `GetPaint`: set `AutoRender = false` and call `ImGui.Step()` yourself |
 | `unknown font ...` / `... fonts are Drawing font indices ...` | A font name other than the four above, or a value that is neither a name nor a number |
 | `Theme must be "Dark", "Light" or "Classic"` | Any other `Theme` |
+| `Docking needs a docking build` | `Docking = true` with `imgui.luau` or `imgui_debug.luau` |

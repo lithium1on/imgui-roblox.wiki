@@ -6,19 +6,21 @@ Both files are on the [latest release](../releases/latest) page.
 
 | File | Size | Use it when |
 |---|---|---|
-| `imgui_roblox.luau` | 4.6 MB | you want everything, including `ImGui.ShowDemoWindow()`, which shows every widget with its code |
-| `imgui_roblox_lite.luau` | 3.1 MB | your script is done and you don't need the demo window or the debug tools |
+| `imgui.luau` | 3.1 MB | most scripts: every widget, without the demo window and debug tools |
+| `imgui_debug.luau` | 4.6 MB | learning or debugging: adds `ImGui.ShowDemoWindow()`, which shows every widget with its code, and the Metrics/Debugger |
+| `docking.luau` | 3.6 MB | windows that dock into each other and into dockspaces (Dear ImGui's docking branch) |
+| `docking_debug.luau` | 5.3 MB | docking plus the demo window and debug tools |
 
 ## 2. Load it
 
 Load the latest release straight from GitHub:
 
 ```lua
-local ImGui = loadstring(game:HttpGet("https://github.com/lithium1on/imgui-roblox/releases/latest/download/imgui_roblox.luau"))()
+local ImGui = loadstring(game:HttpGet("https://github.com/lithium1on/imgui-roblox/releases/latest/download/imgui.luau"))()
 ```
 
-For the lite bundle, load `https://github.com/lithium1on/imgui-roblox/releases/latest/download/imgui_roblox_lite.luau`
-instead. `releases/latest` always points at the newest release.
+For another build, change the file name at the end of the URL to `imgui_debug.luau`, `docking.luau` or
+`docking_debug.luau`. `releases/latest` always points at the newest release.
 
 ## 3. Initialize
 
@@ -90,7 +92,7 @@ local env = getgenv()
 if env.MyImGui then
 	env.MyImGui.Shutdown()
 end
-local ImGui = loadstring(game:HttpGet("https://github.com/lithium1on/imgui-roblox/releases/latest/download/imgui_roblox.luau"))()
+local ImGui = loadstring(game:HttpGet("https://github.com/lithium1on/imgui-roblox/releases/latest/download/imgui.luau"))()
 env.MyImGui = ImGui
 ImGui.Init({ Font = "Monospace", FontSize = 14 })
 ```

@@ -15,7 +15,7 @@ Potassium's DrawingImmediate or any executor's Drawing library and reads input f
 ## At a glance
 
 ```lua
-local ImGui = loadstring(game:HttpGet("https://github.com/lithium1on/imgui-roblox/releases/latest/download/imgui_roblox.luau"))()
+local ImGui = loadstring(game:HttpGet("https://github.com/lithium1on/imgui-roblox/releases/latest/download/imgui_debug.luau"))()
 ImGui.Init({ Font = "Monospace", FontSize = 14 })
 
 ImGui.OnFrame(function()
@@ -23,6 +23,6 @@ ImGui.OnFrame(function()
 end)
 ```
 
-- Downloads: [latest release](../releases/latest) (`imgui_roblox.luau`, 4.6 MB, or `imgui_roblox_lite.luau`, 3.1 MB
-  without the demo window).
+- Downloads: [latest release](../releases/latest): `imgui.luau` (3.1 MB), `imgui_debug.luau` (4.6 MB, with the demo
+  window and debug tools), `docking.luau` (3.6 MB, docking branch) and `docking_debug.luau` (5.3 MB).
 - Source, issues and license: [repository](../).
