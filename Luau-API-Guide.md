@@ -243,6 +243,8 @@ ImGui.PopFont()
 
 Handle fields read and write Dear ImGui's memory directly: `ImGui.GetIO().Framerate`, `ImGui.GetIO().DeltaTime`,
 `style.ItemSpacing = Vector2.new(8, 6)`. Array fields such as `style.Colors` are indexed from 0 with the enum values.
+When several scripts share a context, each script has its own style: `ImGui.GetStyle()` and the `StyleColors`
+functions change the calling script's windows only.
 
 ## Keyboard and mouse
 
@@ -292,6 +294,12 @@ end)
 - `ImGui.Init({ Docking = false })` turns docking off in a docking build: dragging a window no longer docks it and
   `DockSpace()` makes no dock target. Explicit `SetNextWindowDockID` calls still apply, as in Dear ImGui itself.
 - Multi-viewports (dragging a window outside the Roblox window) aren't available.
+
+## Text editor
+
+The `_editor` and `_debug` builds add `ImGui.TextEditor`, a code editor with syntax highlighting, undo/redo and find and
+replace ([ImGuiColorTextEdit](https://github.com/goossens/ImGuiColorTextEdit)). Its methods are on the
+[Text editor](Text-Editor) page.
 
 ## Not available
 

@@ -2,14 +2,16 @@
 
 ## 1. Pick a bundle
 
-Both files are on the [latest release](../releases/latest) page.
+Every file is on the [latest release](../releases/latest) page.
 
 | File | Size | Use it when |
 |---|---|---|
 | `imgui.luau` | 3.1 MB | most scripts: every widget, without the demo window and debug tools |
-| `imgui_debug.luau` | 4.6 MB | learning or debugging: adds `ImGui.ShowDemoWindow()`, which shows every widget with its code, and the Metrics/Debugger |
-| `docking.luau` | 3.6 MB | windows that dock into each other and into dockspaces (Dear ImGui's docking branch) |
-| `docking_debug.luau` | 5.3 MB | docking plus the demo window and debug tools |
+| `imgui_editor.luau` | 4.3 MB | you need a code editor: adds the [text editor](Text-Editor) |
+| `imgui_debug.luau` | 5.8 MB | learning or debugging: adds `ImGui.ShowDemoWindow()`, which shows every widget with its code, the Metrics/Debugger and the text editor |
+| `docking.luau` | 3.7 MB | windows that dock into each other and into dockspaces (Dear ImGui's docking branch) |
+| `docking_editor.luau` | 4.8 MB | docking plus the text editor |
+| `docking_debug.luau` | 6.4 MB | docking plus the demo window, debug tools and text editor |
 
 ## 2. Load it
 
@@ -19,8 +21,8 @@ Load the latest release straight from GitHub:
 local ImGui = loadstring(game:HttpGet("https://github.com/lithium1on/imgui-roblox/releases/latest/download/imgui.luau"))()
 ```
 
-For another build, change the file name at the end of the URL to `imgui_debug.luau`, `docking.luau` or
-`docking_debug.luau`. `releases/latest` always points at the newest release.
+For another build, change the file name at the end of the URL, e.g. to `imgui_debug.luau` or `docking.luau`.
+`releases/latest` always points at the newest release.
 
 ## 3. Initialize
 
@@ -84,8 +86,9 @@ end)
 
 ## Running your script again
 
-Each `loadstring` creates a new, separate copy of Dear ImGui. Shut the previous one down first, or its windows stay on
-screen:
+Each `loadstring` creates a new copy of the bundle. Copies loaded by different scripts, or by the same script run twice,
+draw with one Dear ImGui context (see [Several scripts at once](Init-Options-and-Render-Modes#several-scripts-at-once)),
+so the previous run's windows and `OnFrame` callbacks keep going next to the new ones. Shut the previous run down first:
 
 ```lua
 local env = getgenv()
@@ -97,7 +100,8 @@ env.MyImGui = ImGui
 ImGui.Init({ Font = "Monospace", FontSize = 14 })
 ```
 
-`ImGui.Shutdown()` disconnects the frame loop and input, removes every drawing and frees the context.
+`ImGui.Shutdown()` removes the script's callbacks, fonts and text editors. Once no other script uses the context, it
+also disconnects the frame loop and input, removes every drawing and frees the context.
 
 ## Something looks wrong?
 
@@ -110,4 +114,5 @@ ImGui.Init({ Font = "Monospace", FontSize = 14 })
 | Frame rate drops | `ImGui.GetFrameStats()` shows where the time goes; the demo window with many sections open is heavy, your own UI is usually far lighter |
 
 More scripts to start from are in [`examples/`](../tree/main/examples): a hello world, a widget tour, a custom theme,
-a docking layout, a stats overlay, settings that persist between runs, a player list, a console and a complete demo.
+a docking layout, a stats overlay, settings that persist between runs, a player list, a console, a script editor and a
+complete demo.
