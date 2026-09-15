@@ -1,23 +1,16 @@
-# Text editor
+# IDE addon
 
-`ImGui.TextEditor` is [ImGuiColorTextEdit](https://github.com/goossens/ImGuiColorTextEdit) by Johan A. Goossens: a code
-editor widget with syntax highlighting, multiple cursors, undo/redo, find and replace, bracket matching, line folding
-and a minimap. It is an addon, so only some bundles include it:
-
-| Bundle | Text editor |
-|---|---|
-| `imgui.luau` (3.1 MB), `docking.luau` (3.7 MB) | no |
-| `imgui_editor.luau` (4.3 MB), `docking_editor.luau` (4.8 MB) | yes |
-| `imgui_debug.luau` (5.8 MB), `docking_debug.luau` (6.4 MB) | yes, next to the demo window and debug tools |
-
-`ImGui.HasTextEditor` is `true` in the bundles that have it. Elsewhere `ImGui.TextEditor.new()` raises an error that
-names the bundles to use.
+`ide.luau` is an addon: a separate download that adds `ImGui.TextEditor`,
+[ImGuiColorTextEdit](https://github.com/goossens/ImGuiColorTextEdit) by Johan A. Goossens. It is a code editor widget
+with syntax highlighting, multiple cursors, undo/redo, find and replace, bracket matching, line folding and a minimap.
+It works with any of the four bundles and adds nothing to the scripts that don't load it.
 
 ## A first editor
 
 ```lua
-local ImGui = loadstring(game:HttpGet("https://github.com/lithium1on/imgui-roblox/releases/latest/download/imgui_editor.luau"))()
-ImGui.Init({ Font = "Monospace", FontSize = 14 })
+local IDE = loadstring(game:HttpGet("https://github.com/lithium1on/imgui-roblox/releases/latest/download/ide.luau"))()
+local ImGui = loadstring(game:HttpGet("https://github.com/lithium1on/imgui-roblox/releases/latest/download/imgui.luau"))()
+ImGui.Init({ Font = "Monospace", FontSize = 14, Addons = IDE })
 
 local editor = ImGui.TextEditor.new()
 editor:SetLanguage("Luau")
@@ -37,11 +30,14 @@ end)
 
 A complete script with a toolbar, a status line and a Run button: [`examples/text_editor.luau`](../blob/main/examples/text_editor.luau).
 
+- `ide.luau` is 2.6 MB and must come from the same release as the bundle; `Init` refuses an addon from another one.
+  `Addons` also takes a list, for when there are more addons: `Addons = { IDE, Other }`.
 - The editor puts every character in a cell as wide as `#`, so use a monospace font: `Font = "Monospace"` in `Init`,
   or `ImGui.PushFont(ImGui.AddFont("Monospace", 14), 14)` around `Render`.
 - Lines and character indexes start at 0, as in the C++ API.
 - The usual editor keys work once it has focus: typing, arrows with Shift to select, Ctrl+Z / Ctrl+Y, Ctrl+C / Ctrl+X /
   Ctrl+V, Ctrl+A and Ctrl+F for find and replace.
+- `IDE.Languages` and `IDE.Colors` (also `ImGui.TextEditor.Languages` and `.Colors`) list the names the methods below take.
 
 ## Methods
 
@@ -132,9 +128,10 @@ Each has a getter: `SetTabSize` / `GetTabSize`, `SetReadOnlyEnabled` / `IsReadOn
 
 - `editor:Destroy()` frees an editor. `ImGui.Shutdown()` frees every editor the script created.
 - Calling a freed editor raises an error; `editor:IsValid()` checks first.
-- When [scripts share a context](Init-Options-and-Render-Modes#several-scripts-at-once) and move to a bundle with more
-  features, their editors move too: the text, the cursor and everything set with a setter, language and colors
-  included. Undo history, markers and squiggles start over.
+- When [scripts share a context](Init-Options-and-Render-Modes#several-scripts-at-once), a script's addons are linked
+  into the context it joins, even when the first script loaded none. When the scripts move to a bundle with more
+  features, editors move too: the text, the cursor and everything set with a setter, language and colors included.
+  Undo history, markers and squiggles start over.
 
 ## Not available
 

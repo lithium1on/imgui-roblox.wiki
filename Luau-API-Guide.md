@@ -295,11 +295,11 @@ end)
   `DockSpace()` makes no dock target. Explicit `SetNextWindowDockID` calls still apply, as in Dear ImGui itself.
 - Multi-viewports (dragging a window outside the Roblox window) aren't available.
 
-## Text editor
+## Addons
 
-The `_editor` and `_debug` builds add `ImGui.TextEditor`, a code editor with syntax highlighting, undo/redo and find and
-replace ([ImGuiColorTextEdit](https://github.com/goossens/ImGuiColorTextEdit)). Its methods are on the
-[Text editor](Text-Editor) page.
+`ImGui.Init({ Addons = IDE })` with `ide.luau` adds `ImGui.TextEditor`, a code editor with syntax highlighting,
+undo/redo and find and replace ([ImGuiColorTextEdit](https://github.com/goossens/ImGuiColorTextEdit)). Its methods are
+on the [IDE addon](IDE-Addon) page.
 
 ## Not available
 

@@ -8,9 +8,9 @@ Potassium's DrawingImmediate or any executor's Drawing library and reads input f
 | Page | What's in it |
 |---|---|
 | [Getting started](Getting-Started) | Picking and loading a bundle, your first window, re-running scripts |
-| [Init options & render modes](Init-Options-and-Render-Modes) | Every `ImGui.Init` option, DrawingImmediate vs Drawing, fonts and text measurement, several scripts at once, custom renderers, errors |
+| [Init options & render modes](Init-Options-and-Render-Modes) | Every `ImGui.Init` option, DrawingImmediate vs Drawing, fonts and text measurement, addons, several scripts at once, custom renderers, errors |
 | [Luau API guide](Luau-API-Guide) | How Dear ImGui's C++ API maps to Luau, with examples for common widgets |
-| [Text editor](Text-Editor) | The ImGuiColorTextEdit addon: `ImGui.TextEditor` and its methods |
+| [IDE addon](IDE-Addon) | `ide.luau`: `ImGui.TextEditor` and its methods |
 | [Building & internals](Building-and-Internals) | Building from source on Windows, macOS and Linux, and how the project works |
 
 ## At a glance
@@ -24,8 +24,7 @@ ImGui.OnFrame(function()
 end)
 ```
 
-- Downloads: [latest release](../releases/latest): `imgui.luau` (3.1 MB), `imgui_editor.luau` (4.3 MB,
-  with the text editor), `imgui_debug.luau` (5.8 MB, with the demo window, debug tools and text editor), and
-  the same three from the docking branch: `docking.luau` (3.7 MB), `docking_editor.luau` (4.8 MB)
-  and `docking_debug.luau` (6.4 MB).
+- Downloads: [latest release](../releases/latest): `imgui.luau` (3.1 MB), `imgui_debug.luau` (4.7 MB, with
+  the demo window and debug tools), `docking.luau` (3.7 MB, docking branch), `docking_debug.luau`
+  (5.3 MB), and the [IDE addon](IDE-Addon) `ide.luau` (2.6 MB) for any of them.
 - Source, issues and license: [repository](../).

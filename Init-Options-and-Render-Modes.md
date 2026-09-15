@@ -25,11 +25,9 @@ Load the latest release straight from GitHub:
 local ImGui = loadstring(game:HttpGet("https://github.com/lithium1on/imgui-roblox/releases/latest/download/imgui.luau"))()
 ```
 
-There are six builds: `imgui.luau` (3.1 MB), `imgui_editor.luau` (4.3 MB, with the
-[text editor](Text-Editor)), `imgui_debug.luau` (5.8 MB, with the demo window, debug tools and text editor),
-and the same three from Dear ImGui's docking branch: `docking.luau` (3.7 MB), `docking_editor.luau`
-(4.8 MB) and `docking_debug.luau` (6.4 MB). Change the file name at the end of the URL to
-pick one. Loading takes about a second: Luau compiles the whole file. The `--!optimize 2` line in the
+There are four builds: `imgui.luau` (3.1 MB), `imgui_debug.luau` (4.7 MB, with the demo window and
+debug tools), `docking.luau` (3.7 MB, Dear ImGui's docking branch) and `docking_debug.luau` (5.3 MB).
+Change the file name at the end of the URL to pick one; [addons](#addons) such as `ide.luau` load next to any of them. Loading takes about a second: Luau compiles the whole file. The `--!optimize 2` line in the
 bundle's header makes Luau compile it at optimization level 2 even where `loadstring` defaults to 1, which makes
 frames about 15% faster.
 
@@ -154,6 +152,7 @@ end)
 | Option | Type | Default | Description |
 |---|---|---|---|
 | `Share` | boolean | `true` | Draw with the Dear ImGui context of other scripts (see [Several scripts at once](#several-scripts-at-once)). `false` gives this script a context of its own |
+| `Addons` | addon or list of addons | none | Addon files to link in, such as what `ide.luau` returns (see [Addons](#addons)) |
 
 ## Fonts
 
@@ -210,7 +209,6 @@ end)
 |---|---|
 | `ImGui.RenderMode` | The mode in use: `"DrawingImmediate"`, `"Drawing"` or `"Custom"` |
 | `ImGui.HasDocking` | `true` in the docking builds |
-| `ImGui.HasTextEditor` | `true` in the builds with the [text editor](Text-Editor): `_editor` and `_debug` |
 | `ImGui.Build` | The bundle's name, e.g. `"imgui"` or `"docking_debug"` |
 | `ImGui.GetShareInfo()` | Whether and how the script shares its context (see [Several scripts at once](#several-scripts-at-once)) |
 | `ImGui.InitTime` | Seconds `Init` took (typically 5 ms) |
@@ -226,6 +224,27 @@ ImGui.Shutdown()
 ImGui.Init({ RenderMode = "Drawing", Theme = "Light" }) -- start over with other options
 ```
 
+## Addons
+
+Addons add C++ widgets to Dear ImGui without growing the bundles: each is its own file, loaded like a bundle and
+passed to `Init`.
+
+```lua
+local IDE = loadstring(game:HttpGet("https://github.com/lithium1on/imgui-roblox/releases/latest/download/ide.luau"))()
+local ImGui = loadstring(game:HttpGet("https://github.com/lithium1on/imgui-roblox/releases/latest/download/imgui.luau"))()
+ImGui.Init({ Addons = IDE }) -- or Addons = { IDE, AnotherAddon }
+local editor = ImGui.TextEditor.new()
+```
+
+| Addon | Adds |
+|---|---|
+| `ide.luau` (2.6 MB) | `ImGui.TextEditor`, a code editor (see [IDE addon](IDE-Addon)) |
+
+An addon file holds its compiled C++ once for each Dear ImGui branch. `Init` links the right one into the running
+bundle, which shares its memory with it, so addons work with all four bundles. Use addons from the same release as the
+bundle: `Init` refuses others. Objects an addon creates, such as editors, belong to the script that made them and are
+freed by its `ImGui.Shutdown()`.
+
 ## Several scripts at once
 
 Every script loads its own copy of a bundle. By default those copies find each other (through `getgenv()`, or `shared`
@@ -238,10 +257,12 @@ dock like the windows of a single script, instead of being drawn on top of each 
 - **The rest is shared.** `RenderMode`, `ZIndex`, `Alpha`, `Input`, `BlockGameInput`, `DisplaySize`, `Docking`,
   `MeasureText` and `SetClipboard` come from the first script. `ImGui.GetIO()` is the shared context's.
 - **Scripts come and go.** `ImGui.Shutdown()` removes one script; the others carry on, even when the first script leaves.
-- **The fullest bundle wins.** When a script loads a bundle with more than the one in use (docking, the demo window or
-  the text editor), every script moves to that bundle: window positions, dock layouts, styles, added fonts and text
+- **The fullest bundle wins.** When a script loads a bundle with more than the one in use (docking or the demo window),
+  every script moves to that bundle: window positions, dock layouts, styles, added fonts and addon objects such as text
   editors come along. When two bundles each have something the other lacks, such as `docking.luau` and
-  `imgui_editor.luau`, their scripts stay separate and a warning says so.
+  `imgui_debug.luau`, their scripts stay separate and a warning says so.
+- **Addons follow the script.** A script's `Addons` are linked into the context it joins, even when the scripts already
+  there loaded none. Only the scripts that list an addon get what it adds to `ImGui`.
 - **Opting out.** Scripts with `Share = false`, `AutoRender = false` or a custom `Renderer` get a context of their own.
 
 `ImGui.GetShareInfo()` returns `nil` before `Init`, then:
@@ -311,6 +332,7 @@ Unless `ClipsShapes` is set, `Circle` and `RoundedRect` only receive shapes that
 | `DrawingImmediate.GetPaint is missing` | A DrawingImmediate library without `GetPaint`: set `AutoRender = false` and call `ImGui.Step()` yourself |
 | `unknown font ...` / `... fonts are Drawing font indices ...` | A font name other than the four above, or a value that is neither a name nor a number |
 | `Theme must be "Dark", "Light" or "Classic"` | Any other `Theme` |
-| `Docking needs a docking build` | `Docking = true` with `imgui.luau`, `imgui_editor.luau` or `imgui_debug.luau` |
-| `ImGui.TextEditor needs a bundle with the text editor` | `ImGui.TextEditor.new()` in `imgui.luau` or `docking.luau` |
+| `Docking needs a docking build` | `Docking = true` with `imgui.luau` or `imgui_debug.luau` |
+| `Addons must be an addon ...` | `Addons` holds something other than what an addon file returns |
+| `the ... addon is from another release` | The addon and the bundle come from different releases |
 | `another script runs ... their windows are drawn separately` (warning) | Two scripts loaded bundles that each have something the other lacks; load the same bundle in both to share |

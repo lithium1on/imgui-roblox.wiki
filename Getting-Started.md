@@ -7,11 +7,12 @@ Every file is on the [latest release](../releases/latest) page.
 | File | Size | Use it when |
 |---|---|---|
 | `imgui.luau` | 3.1 MB | most scripts: every widget, without the demo window and debug tools |
-| `imgui_editor.luau` | 4.3 MB | you need a code editor: adds the [text editor](Text-Editor) |
-| `imgui_debug.luau` | 5.8 MB | learning or debugging: adds `ImGui.ShowDemoWindow()`, which shows every widget with its code, the Metrics/Debugger and the text editor |
+| `imgui_debug.luau` | 4.7 MB | learning or debugging: adds `ImGui.ShowDemoWindow()`, which shows every widget with its code, and the Metrics/Debugger |
 | `docking.luau` | 3.7 MB | windows that dock into each other and into dockspaces (Dear ImGui's docking branch) |
-| `docking_editor.luau` | 4.8 MB | docking plus the text editor |
-| `docking_debug.luau` | 6.4 MB | docking plus the demo window, debug tools and text editor |
+| `docking_debug.luau` | 5.3 MB | docking plus the demo window and debug tools |
+
+Addons are separate files that add to any of the four. The first is `ide.luau` (2.6 MB), a code editor: see the
+[IDE addon](IDE-Addon).
 
 ## 2. Load it
 
