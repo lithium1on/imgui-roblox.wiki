@@ -11,6 +11,11 @@ Potassium's DrawingImmediate or any executor's Drawing library and reads input f
 | [Init options & render modes](Init-Options-and-Render-Modes) | Every `ImGui.Init` option, DrawingImmediate vs Drawing, fonts and text measurement, addons, several scripts at once, custom renderers, errors |
 | [Luau API guide](Luau-API-Guide) | How Dear ImGui's C++ API maps to Luau, with examples for common widgets |
 | [IDE addon](IDE-Addon) | `ide.luau`: `ImGui.TextEditor` and its methods |
+| [ImPlot addon](ImPlot-Addon) | `implot.luau`: `ImGui.ImPlot`, interactive plots |
+| [ImGuizmo addon](ImGuizmo-Addon) | `imguizmo.luau`: `ImGui.ImGuizmo`, move, rotate and scale handles over the game |
+| [ImNodes addon](ImNodes-Addon) | `imnodes.luau`: `ImGui.ImNodes`, a node editor |
+| [Markdown addon](Markdown-Addon) | `markdown.luau`: `ImGui.Markdown`, Markdown text |
+| [Notify addon](Notify-Addon) | `notify.luau`: toast notifications |
 | [Building & internals](Building-and-Internals) | Building from source on Windows, macOS and Linux, and how the project works |
 
 ## At a glance
@@ -24,7 +29,8 @@ ImGui.OnFrame(function()
 end)
 ```
 
-- Downloads: [latest release](../releases/latest): `imgui.luau` (3.1 MB), `imgui_debug.luau` (4.7 MB, with
+- Downloads: [latest release](../releases/latest): `imgui.luau` (3.2 MB), `imgui_debug.luau` (4.7 MB, with
   the demo window and debug tools), `docking.luau` (3.7 MB, docking branch), `docking_debug.luau`
-  (5.3 MB), and the [IDE addon](IDE-Addon) `ide.luau` (2.6 MB) for any of them.
+  (5.3 MB), and addons for any of them: [IDE](IDE-Addon), [ImPlot](ImPlot-Addon), [ImGuizmo](ImGuizmo-Addon),
+  [ImNodes](ImNodes-Addon), [Markdown](Markdown-Addon) and [Notify](Notify-Addon).
 - Source, issues and license: [repository](../).

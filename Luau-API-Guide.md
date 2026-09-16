@@ -297,9 +297,16 @@ end)
 
 ## Addons
 
-`ImGui.Init({ Addons = IDE })` with `ide.luau` adds `ImGui.TextEditor`, a code editor with syntax highlighting,
-undo/redo and find and replace ([ImGuiColorTextEdit](https://github.com/goossens/ImGuiColorTextEdit)). Its methods are
-on the [IDE addon](IDE-Addon) page.
+Addons add more C++ libraries, each with its own page:
+
+| Addon | Adds |
+|---|---|
+| [IDE](IDE-Addon) | `ImGui.TextEditor`, a code editor with syntax highlighting, undo/redo and find and replace ([ImGuiColorTextEdit](https://github.com/goossens/ImGuiColorTextEdit)) |
+| [ImPlot](ImPlot-Addon) | `ImGui.ImPlot`, interactive plots under ImPlot's names |
+| [ImGuizmo](ImGuizmo-Addon) | `ImGui.ImGuizmo`, move, rotate and scale handles, with `ManipulateCFrame` for parts |
+| [ImNodes](ImNodes-Addon) | `ImGui.ImNodes`, a node editor under imnodes' names |
+| [Markdown](Markdown-Addon) | `ImGui.Markdown(text)`, which returns the clicked link |
+| [Notify](Notify-Addon) | `ImGui.InsertNotification` and `ImGui.RenderNotifications`, toasts |
 
 ## Not available
 

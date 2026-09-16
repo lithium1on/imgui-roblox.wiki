@@ -25,7 +25,7 @@ Load the latest release straight from GitHub:
 local ImGui = loadstring(game:HttpGet("https://github.com/lithium1on/imgui-roblox/releases/latest/download/imgui.luau"))()
 ```
 
-There are four builds: `imgui.luau` (3.1 MB), `imgui_debug.luau` (4.7 MB, with the demo window and
+There are four builds: `imgui.luau` (3.2 MB), `imgui_debug.luau` (4.7 MB, with the demo window and
 debug tools), `docking.luau` (3.7 MB, Dear ImGui's docking branch) and `docking_debug.luau` (5.3 MB).
 Change the file name at the end of the URL to pick one; [addons](#addons) such as `ide.luau` load next to any of them. Loading takes about a second: Luau compiles the whole file. The `--!optimize 2` line in the
 bundle's header makes Luau compile it at optimization level 2 even where `loadstring` defaults to 1, which makes
@@ -152,7 +152,7 @@ end)
 | Option | Type | Default | Description |
 |---|---|---|---|
 | `Share` | boolean | `true` | Draw with the Dear ImGui context of other scripts (see [Several scripts at once](#several-scripts-at-once)). `false` gives this script a context of its own |
-| `Addons` | addon or list of addons | none | Addon files to link in, such as what `ide.luau` returns (see [Addons](#addons)) |
+| `Addons` | addon or list of addons | none | Addon files to link in, such as what `ide.luau` or `implot.luau` returns (see [Addons](#addons)) |
 
 ## Fonts
 
@@ -232,13 +232,18 @@ passed to `Init`.
 ```lua
 local IDE = loadstring(game:HttpGet("https://github.com/lithium1on/imgui-roblox/releases/latest/download/ide.luau"))()
 local ImGui = loadstring(game:HttpGet("https://github.com/lithium1on/imgui-roblox/releases/latest/download/imgui.luau"))()
-ImGui.Init({ Addons = IDE }) -- or Addons = { IDE, AnotherAddon }
+ImGui.Init({ Addons = IDE }) -- or Addons = { IDE, ImPlotAddon }
 local editor = ImGui.TextEditor.new()
 ```
 
 | Addon | Adds |
 |---|---|
 | `ide.luau` (2.6 MB) | `ImGui.TextEditor`, a code editor (see [IDE addon](IDE-Addon)) |
+| `implot.luau` (4.4 MB) | `ImGui.ImPlot`, interactive plots (see [ImPlot addon](ImPlot-Addon)) |
+| `imguizmo.luau` (0.5 MB) | `ImGui.ImGuizmo`, move, rotate and scale handles (see [ImGuizmo addon](ImGuizmo-Addon)) |
+| `imnodes.luau` (0.4 MB) | `ImGui.ImNodes`, a node editor (see [ImNodes addon](ImNodes-Addon)) |
+| `markdown.luau` (0.1 MB) | `ImGui.Markdown`, Markdown text (see [Markdown addon](Markdown-Addon)) |
+| `notify.luau` (0.1 MB) | `ImGui.InsertNotification`, toast notifications (see [Notify addon](Notify-Addon)) |
 
 An addon file holds its compiled C++ once for each Dear ImGui branch. `Init` links the right one into the running
 bundle, which shares its memory with it, so addons work with all four bundles. Use addons from the same release as the
