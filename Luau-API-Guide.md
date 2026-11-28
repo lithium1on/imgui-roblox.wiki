@@ -1,9 +1,9 @@
 # Luau API guide
 
 Every public `ImGui::` function that can be expressed in Luau is generated from
-[dear_bindings](https://github.com/dearimgui/dear_bindings) metadata for Dear ImGui v1.92.9b: 454 functions, named like the
+[dear_bindings](https://github.com/dearimgui/dear_bindings) metadata for Dear ImGui v1.93.1. Functions are named like the
 C++ API. Dear ImGui's own documentation, the comments in
-[imgui.h](https://github.com/ocornut/imgui/blob/v1.92.9b/imgui.h) and the demo window (`ImGui.ShowDemoWindow()`, with
+[imgui.h](https://github.com/ocornut/imgui/blob/v1.93.1/imgui.h) and the demo window (`ImGui.ShowDemoWindow()`, with
 Tools > Item Picker) apply as they are; this page covers how calls translate to Luau.
 
 ## The rules

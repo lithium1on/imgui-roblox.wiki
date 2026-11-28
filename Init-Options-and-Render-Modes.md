@@ -7,7 +7,7 @@ and starts the frame loop. Everything else (`ImGui.Begin`, `ImGui.Button`, ...) 
 local ImGui = loadstring(game:HttpGet("https://github.com/lithium1on/imgui-roblox/releases/latest/download/imgui.luau"))()
 
 ImGui.Init({
-	RenderMode = "Drawing", -- "DrawingImmediate", "Drawing" or "Auto"
+	RenderMode = "Drawing", -- "DrawingImmediate", "Drawing", "Studio" or "Auto"
 	Font = "Monospace",
 	FontSize = 14,
 })
@@ -25,8 +25,8 @@ Load the latest release straight from GitHub:
 local ImGui = loadstring(game:HttpGet("https://github.com/lithium1on/imgui-roblox/releases/latest/download/imgui.luau"))()
 ```
 
-There are four builds: `imgui.luau` (3.2 MB), `imgui_debug.luau` (4.7 MB, with the demo window and
-debug tools), `docking.luau` (3.7 MB, Dear ImGui's docking branch) and `docking_debug.luau` (5.3 MB).
+There are four builds: `imgui.luau` (2.85 MB), `imgui_debug.luau` (3.99 MB, with the demo window and
+debug tools), `docking.luau` (3.28 MB, Dear ImGui's docking branch) and `docking_debug.luau` (4.49 MB).
 Change the file name at the end of the URL to pick one; [addons](#addons) such as `ide.luau` load next to any of them. Loading takes about a second: Luau compiles the whole file. The `--!optimize 2` line in the
 bundle's header makes Luau compile it at optimization level 2 even where `loadstring` defaults to 1, which makes
 frames about 15% faster.
@@ -76,11 +76,17 @@ properties until they are changed. Drawing mode only writes properties that chan
 isn't moving costs almost nothing beyond Dear ImGui itself.
 
 With `RenderMode` omitted (or `"Auto"`), the first mode available is used: `"DrawingImmediate"` if
-`DrawingImmediate.GetPaint` exists, then `"Drawing"` if `Drawing.new` exists. The chosen mode is in `ImGui.RenderMode`
-after `Init`.
+`DrawingImmediate.GetPaint` exists, then `"Drawing"` if `Drawing.new` exists, then `"Studio"` if Roblox UI instances
+are available. Read the selected mode from `ImGui.RenderMode` after `Init`.
 
 Both modes draw the same Dear ImGui output: geometry is clipped on the CPU and grouped back into rectangles, lines,
 circles, rounded rectangles and triangles.
+
+### Studio
+
+Use `RenderMode = "Studio"` from a `LocalScript`. The backend pools Roblox UI objects in a `ScreenGui` and updates
+only properties that change. Use `ImGui.Studio.Parent` to choose the parent, and `ImGui.Studio.ScreenGui` to read the
+active GUI. `Name` and `DisplayOrder` in the `Init` options set the GUI name and stacking order.
 
 ## Options
 
@@ -90,7 +96,7 @@ All options are optional.
 
 | Option | Type | Default | Description |
 |---|---|---|---|
-| `RenderMode` | string | `"Auto"` | `"DrawingImmediate"`, `"Drawing"` or `"Auto"` (case-insensitive) |
+| `RenderMode` | string | `"Auto"` | `"DrawingImmediate"`, `"Drawing"`, `"Studio"` or `"Auto"` (case-insensitive) |
 | `ZIndex` | number | `1` | DrawingImmediate: `GetPaint` layer. Drawing: base `ZIndex` of the objects |
 | `Alpha` | number `0`–`1` | `1` | Multiplies the opacity of everything drawn |
 | `AutoRender` | boolean | `true` | `false` runs no frame loop: call `ImGui.Step()` yourself (see [Driving frames yourself](#driving-frames-yourself)) |
